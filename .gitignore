@@ -1,0 +1,6 @@
+# Operating-system and temporary files
+Thumbs.db
+desktop.ini
+~$*
+*.tmp
+*.bak

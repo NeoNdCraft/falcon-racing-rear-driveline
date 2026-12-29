@@ -1,0 +1,29 @@
+cff-version: 1.2.0
+message: "If you reference this project, please cite the final report using the metadata below."
+type: report
+title: "The Design of a Rear Driveline Package and Differential for Falcon Racing Formula Student Car"
+authors:
+  - family-names: Thuputlela
+    given-names: Neo
+    affiliation: "Tshwane University of Technology"
+date-released: 2026-10-05
+repository-code: "https://github.com/NeoNdCraft/falcon-racing-rear-driveline"
+url: "https://github.com/NeoNdCraft/falcon-racing-rear-driveline"
+abstract: >-
+  Final-year mechanical engineering design project developing a rear driveline
+  package and gear-type limited-slip differential for the Falcon
+  Racing 2026 Formula Student car. The work covers concept selection, detailed
+  design, SolidWorks CAD, ANSYS Mechanical FEA, MATLAB/Simscape traction
+  modelling, design FMEA, manufacturing drawings, costing and a staged
+  commissioning plan. A prototype was not built or tested.
+keywords:
+  - Formula Student
+  - FSAE
+  - rear driveline
+  - limited-slip differential
+  - Torsen differential
+  - half-shaft
+  - tripod CV joint
+  - mechanical engineering design
+  - finite element analysis
+  - MATLAB Simscape

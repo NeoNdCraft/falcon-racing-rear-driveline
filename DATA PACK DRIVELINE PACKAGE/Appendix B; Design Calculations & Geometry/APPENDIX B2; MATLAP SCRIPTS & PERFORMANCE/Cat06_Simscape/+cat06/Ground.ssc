@@ -1,0 +1,13 @@
+component Ground
+% Ground
+% Mechanical translational reference.
+nodes
+    R = foundation.mechanical.translational.translational;
+end
+annotations
+    R : Side = right;
+end
+equations
+    R.v == {0, 'm/s'};
+end
+end

@@ -1,0 +1,47 @@
+component RoadLoad
+% RoadLoad
+% Equal-split axle force envelope, not a differential or tyre-slip model.
+% The resistance factor relates wheel torque to usable tractive force.
+nodes
+    C = foundation.mechanical.translational.translational; % Ground
+    R = foundation.mechanical.translational.translational; % Vehicle
+end
+parameters
+    vehicleMass = {273, 'kg'};
+    gravity = {9.81, 'm/s^2'};
+    Crr = {0.016, '1'};
+    gradeSin = {0.034899496702501, '1'};
+    Rw = {0.1778, 'm'};
+    RF = {1.05, '1'};
+    mu = {1.3, '1'};
+    rearFrac = {1, '1'}; % Driven axle normal load / total vehicle weight
+    tauCmd = {248.679784130167, 'N*m'}; % Requested torque per wheel
+    tauAvailable = {420.002916666667, 'N*m'};
+end
+variables
+    f = {0, 'N'};
+end
+branches
+    f : R.f -> C.f;
+end
+intermediates
+    W = vehicleMass*gravity;
+    torqueLimit = mu*rearFrac*W*Rw/2;
+    torqueUsed = min(max(tauCmd, {0,'N*m'}), min(tauAvailable,torqueLimit));
+    netForce = 2*torqueUsed/(Rw*RF)-W*Crr-W*gradeSin;
+end
+annotations
+    C : Side = left;
+    R : Side = right;
+end
+equations
+    assert(vehicleMass > {0,'kg'})
+    assert(Rw > {0,'m'})
+    assert(RF >= 1)
+    assert(mu > 0)
+    assert(rearFrac > 0)
+    assert(rearFrac <= 1)
+    % Negative branch force delivers positive force INTO the vehicle mass.
+    f == -netForce;
+end
+end

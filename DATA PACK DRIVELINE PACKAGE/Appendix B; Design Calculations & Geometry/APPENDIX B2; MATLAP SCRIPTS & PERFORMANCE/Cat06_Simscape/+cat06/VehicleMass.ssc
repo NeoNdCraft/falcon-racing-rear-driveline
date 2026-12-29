@@ -1,0 +1,30 @@
+component VehicleMass
+% VehicleMass
+% Translational inertia with a physical-signal speed output.
+nodes
+    R = foundation.mechanical.translational.translational; % Vehicle
+end
+outputs
+    v = {0, 'm/s'}; % Speed
+end
+parameters
+    m = {273, 'kg'};
+end
+variables
+    f = {0, 'N'};
+    velocity = {value = {0, 'm/s'}, priority = priority.high};
+end
+branches
+    f : R.f -> *;
+end
+annotations
+    R : Side = left;
+    v : Side = right;
+end
+equations
+    assert(m > {0,'kg'})
+    R.v == velocity;
+    f == m*der(velocity);
+    v == velocity;
+end
+end

@@ -1,0 +1,11 @@
+Quantity,Analytical_value
+W_N,2678.13
+RR_N,42.850080000000005
+GR_N,93.46538910386893
+Fa_N,2527.777777777778
+TTE_N,2664.093246881647
+T_required_per_wheel_Nm,248.67978413016735
+T_available_per_wheel_Nm,420.0029166666665
+Grip_mu1p3_per_wheel_Nm,309.5114841000001
+Minimum_driven_load_fraction,0.8034589891011004
+Demand_accel_mps2,9.25925925925926
